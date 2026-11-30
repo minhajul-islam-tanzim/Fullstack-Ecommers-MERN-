@@ -21,3 +21,14 @@ export const addToCart = async (
 return res.data;
 
 };
+
+
+export const getCart = async () => {
+  const res = await axios.get(`${API_URL}/cart`,{
+    withCredentials: true ,
+  })
+  console.log("Main Data", res.data, res.status)
+
+  return res.data ;
+
+}
