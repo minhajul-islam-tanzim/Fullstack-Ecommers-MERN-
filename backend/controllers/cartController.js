@@ -49,3 +49,26 @@ exports.addToCart = async(req, res) => {
     });
   }
 }
+
+
+
+exports.getCart = async (req, res, next) => {
+    try{
+        const cart = await Cart.findOne({
+            userId:req.userId,
+        }).populate("items.productId")
+
+        res.status(200).json({
+            success: true,
+            count: cart ? cart.items.length : 0,
+            cart,
+        })
+
+    }catch(error){
+     console.log(error)
+     res.status(500).json({
+        message: "Failed to fetch cart"
+     })
+    }
+}
+

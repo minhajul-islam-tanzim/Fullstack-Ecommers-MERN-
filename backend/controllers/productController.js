@@ -81,6 +81,7 @@ exports.getAllProducts = async (req, res) => {
       count: products.length,
       products,
     });
+    
   } catch (error) {
     console.log(error);
 
