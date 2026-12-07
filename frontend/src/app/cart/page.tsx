@@ -1,19 +1,12 @@
+import CartItem from "@/components/cart/cartItem";
 
 
-import { getCart } from "@/services/cartService"
-
-
-
-
-const cartPage = () => {
-
-
-
+const CartPage = () => {
   return (
     <div>
-      
+        <CartItem></CartItem>
     </div>
-  )
-}
+  );
+};
 
-export default cartPage
+export default CartPage;
