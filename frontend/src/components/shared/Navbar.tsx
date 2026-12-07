@@ -2,7 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search, Heart, Gift, ShoppingBag, ChevronDown, X, User } from "lucide-react";
+import {
+  Search,
+  Heart,
+  Gift,
+  ShoppingBag,
+  ChevronDown,
+  X,
+  User,
+} from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -206,11 +214,11 @@ export default function Navbar() {
             </motion.span>
           </motion.span>
 
-          <motion.span variants={fly} className="block">
-            <motion.span {...iconProps} className="block cursor-pointer">
-              <ShoppingBag size={20} />
-            </motion.span>
-          </motion.span>
+        <motion.span variants={fly} className="block">
+  <Link href="/cart" className="block cursor-pointer">
+    <ShoppingBag size={20} />
+  </Link>
+</motion.span>
 
           {user?.role === "admin" && (
             <motion.div variants={fly} className="hidden sm:block">
@@ -229,10 +237,15 @@ export default function Navbar() {
                 href="/profile"
                 className="flex cursor-pointer items-center gap-3 rounded-2xl bg-blue-300 px-4 py-1 transition-all hover:bg-blue-200"
               >
-                <span className="rounded-full bg-gray-100 p-2" aria-label="Profile">
+                <span
+                  className="rounded-full bg-gray-100 p-2"
+                  aria-label="Profile"
+                >
                   <User size={20} />
                 </span>
-                <span className="text-xs font-semibold text-black">{user.name}</span>
+                <span className="text-xs font-semibold text-black">
+                  {user.name}
+                </span>
               </Link>
             ) : (
               <Link
@@ -295,7 +308,10 @@ export default function Navbar() {
 
               {links.map((l) => (
                 <motion.div key={l.href} variants={fly}>
-                  <Link href={l.href} className="block py-2 text-sm hover:bg-gray-50">
+                  <Link
+                    href={l.href}
+                    className="block py-2 text-sm hover:bg-gray-50"
+                  >
                     {l.label}
                   </Link>
                 </motion.div>

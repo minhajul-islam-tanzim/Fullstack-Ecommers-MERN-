@@ -1,10 +1,10 @@
-import CartItem from "@/components/cart/cartItem";
-
+import CartItem from "@/components/cart/CartItem";
 
 const CartPage = () => {
+
   return (
     <div>
-        <CartItem></CartItem>
+        <CartItem />
     </div>
   );
 };
